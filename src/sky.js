@@ -7,8 +7,8 @@ const KEYS = [
   { h: 6.4,  zenith: 0x2c4368, horizon: 0xe0925f, ground: 0x2a2a26, sun: 0xffb070, glow: 1.05, star: 0.10, cloud: 0.52, light: 0xffb47a, lightI: 1.45, amb: 0.30, fog: 0xb98a63, fogD: 0.0165, exp: 1.02 },
   { h: 9.0,  zenith: 0x3a6aa6, horizon: 0xcfd8cd, ground: 0x39412f, sun: 0xfff0cd, glow: 0.72, star: 0.0,  cloud: 0.42, light: 0xffe6b8, lightI: 2.35, amb: 0.42, fog: 0xc3c9bd, fogD: 0.0115, exp: 1.0 },
   { h: 12.6, zenith: 0x2c66b4, horizon: 0xcfe0e6, ground: 0x3d4632, sun: 0xfff7e2, glow: 0.55, star: 0.0,  cloud: 0.36, light: 0xfff5e2, lightI: 2.75, amb: 0.50, fog: 0xc6d3d6, fogD: 0.0095, exp: 0.98 },
-  { h: 16.8, zenith: 0x3a6a9c, horizon: 0xe4c38c, ground: 0x44442f, sun: 0xffe0a8, glow: 0.86, star: 0.0,  cloud: 0.44, light: 0xffd79a, lightI: 2.45, amb: 0.44, fog: 0xd0b98d, fogD: 0.0115, exp: 1.0 },
-  { h: 18.4, zenith: 0x2c4670, horizon: 0xe89a58, ground: 0x3a3527, sun: 0xffab55, glow: 1.02, star: 0.04, cloud: 0.50, light: 0xffa459, lightI: 2.05, amb: 0.34, fog: 0xca9268, fogD: 0.0150, exp: 1.04 },
+  { h: 16.8, zenith: 0x3a6a9c, horizon: 0xe4c38c, ground: 0x44442f, sun: 0xffe0a8, glow: 0.86, star: 0.0,  cloud: 0.44, light: 0xffd79a, lightI: 2.6, amb: 0.44, fog: 0xd0b98d, fogD: 0.0115, exp: 1.0 },
+  { h: 18.4, zenith: 0x2c4670, horizon: 0xe89a58, ground: 0x3a3527, sun: 0xffab55, glow: 1.02, star: 0.04, cloud: 0.50, light: 0xffa459, lightI: 2.65, amb: 0.34, fog: 0xca9268, fogD: 0.0150, exp: 1.04 },
   { h: 19.8, zenith: 0x1c2a48, horizon: 0xc8603f, ground: 0x2a2720, sun: 0xff7a3c, glow: 1.08, star: 0.18, cloud: 0.55, light: 0xe8763c, lightI: 1.15, amb: 0.26, fog: 0x8a5a4a, fogD: 0.0165, exp: 1.06 },
   { h: 21.2, zenith: 0x0a1224, horizon: 0x3c3244, ground: 0x12140f, sun: 0xc2d2f0, glow: 0.55, star: 0.70, cloud: 0.38, light: 0x8fa4cc, lightI: 0.45, amb: 0.16, fog: 0x1a2436, fogD: 0.0135, exp: 0.98 },
   { h: 24.0, zenith: 0x050a16, horizon: 0x0b1626, ground: 0x060b12, sun: 0xcfe0ff, glow: 0.30, star: 1.0,  cloud: 0.30, light: 0x8fa8d8, lightI: 0.16, amb: 0.12, fog: 0x0b1622, fogD: 0.0125, exp: 0.95 }
@@ -27,6 +27,12 @@ export function sampleTime(hour) {
     return c1.clone().lerp(c2, t);
   };
   const lerp = (x, y) => x + (y - x) * t;
+  const desat = (col, k) => {
+    const hsl = { h: 0, s: 0, l: 0 };
+    col.getHSL(hsl);
+    col.setHSL(hsl.h, hsl.s * (1 - k), hsl.l);
+    return col;
+  };
   // 太阳 / 月亮方位
   const dayFrac = (hour - 5.4) / 14.2 * Math.PI;
   let elev = Math.sin(dayFrac) * 1.05;
@@ -56,10 +62,10 @@ export function sampleTime(hour) {
     cloud: lerp(a.cloud, b.cloud),
     lightColor: mixC(a.light, b.light),
     lightIntensity: lerp(a.lightI, b.lightI),
-    ambient: lerp(a.amb, b.amb) * 1.55,
-    fogColor: mixC(a.fog, b.fog),
+    ambient: lerp(a.amb, b.amb) * 1.25,
+    fogColor: desat(mixC(a.fog, b.fog), 0.42),
     fogDensity: lerp(a.fogD, b.fogD) * 0.76,
-    exposure: lerp(a.exp, b.exp) * 1.08,
+    exposure: lerp(a.exp, b.exp) * 0.96,
     sunDir
   };
 }

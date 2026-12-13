@@ -11,10 +11,10 @@ export const GodRayShader = {
     uSunPos: { value: new THREE.Vector2(0.5, 0.9) },
     uSunColor: { value: new THREE.Color(0xffcf9a) },
     uStrength: { value: 0.55 },
-    uThreshold: { value: 0.72 },
-    uWeight: { value: 0.055 },
-    uDecay: { value: 0.965 },
-    uExposure: { value: 0.34 }
+    uThreshold: { value: 1.05 },
+    uWeight: { value: 0.022 },
+    uDecay: { value: 0.955 },
+    uExposure: { value: 0.16 }
   },
   vertexShader: `
     varying vec2 vUv;

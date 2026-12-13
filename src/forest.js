@@ -121,7 +121,7 @@ export function buildForest(scene, quality) {
 
   /* ---------- 树几何 ---------- */
   const pineCanopy = [];
-  for (let v = 0; v < 2; v++) {
+  for (let v = 0; v < 3; v++) {
     const parts = [];
     const tiers = 6;
     for (let i = 0; i < tiers; i++) {
@@ -135,6 +135,7 @@ export function buildForest(scene, quality) {
     }
     const merged = mergeGeometries(parts);
     pineCanopy.push(tintGeometry(merged, 0x4c7a45, 0x1d3a22, 11 + v));
+    merged.userData.tilt = 0.02 + v * 0.015;
   }
   const pineTrunk = new THREE.CylinderGeometry(0.13, 0.34, 11.5, 8, 1);
   pineTrunk.translate(0, 5.6, 0);
@@ -196,7 +197,7 @@ export function buildForest(scene, quality) {
   applyWind(leafMat, { strength: 0.05, heightScale: 0.22, freq: 0.75 });
 
   const buckets = {
-    pine: { canopy: pineCanopy, trunk: pineTrunk, canopyMat: needleMat, trunkMat: barkMat, variants: 2 },
+    pine: { canopy: pineCanopy, trunk: pineTrunk, canopyMat: needleMat, trunkMat: barkMat, variants: 3 },
     broad: { canopy: broadCanopy, trunk: broadTrunk, canopyMat: leafMat, trunkMat: barkMat, variants: 4 },
     birch: { canopy: birchCanopy, trunk: birchTrunk, canopyMat: leafMat, trunkMat: birchMat, variants: 2 }
   };
@@ -221,7 +222,12 @@ export function buildForest(scene, quality) {
       list.forEach((s, i) => {
         const y = heightAt(s.x, s.z);
         vpos.set(s.x, y - 0.2, s.z);
-        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.rot);
+        const tilt = keyName === 'pine' ? 0.035 : 0.018;
+        q.setFromEuler(new THREE.Euler(
+          Math.sin(s.rot * 2.3) * tilt,
+          s.rot,
+          Math.cos(s.rot * 1.7) * tilt
+        ));
         const sc = s.scale * (0.92 + (i % 5) * 0.04);
         scl.set(sc * (0.95 + (i % 3) * 0.03), sc, sc * (0.95 + (i % 4) * 0.03));
         m4.compose(vpos, q, scl);

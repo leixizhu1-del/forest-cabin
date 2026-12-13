@@ -109,10 +109,10 @@ export function buildAtmosphere(scene) {
   /* ---------- 飘落的树叶 ---------- */
   const leafGeo = new THREE.PlaneGeometry(0.11, 0.07);
   const leafMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff, side: THREE.DoubleSide, roughness: 0.9,
+    color: 0x8f6b3c, side: THREE.DoubleSide, roughness: 0.95,
     transparent: true, alphaTest: 0.05, vertexColors: false
   });
-  const leafCount = 90;
+  const leafCount = 55;
   const leaves = new THREE.InstancedMesh(leafGeo, leafMat, leafCount);
   const leafState = [];
   const leafColors = [0xb9762f, 0xd8a33f, 0x8f5b26, 0xc4c07a];

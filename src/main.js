@@ -270,6 +270,7 @@ const sunWorld = new THREE.Vector3();
 const camDir = new THREE.Vector3();
 const fireBase = 6.5;
 let fpsAcc = 0, fpsCount = 0, fps = 60;
+let lastStatus = '';
 
 function renderFrame() {
   post.composer.render();
@@ -301,8 +302,8 @@ function animate() {
   sun.intensity = p.lightIntensity * (state.shadows ? 1 : 0.75);
   hemi.color.copy(p.zenith).lerp(p.horizon, 0.35);
   hemi.groundColor.copy(p.ground);
-  hemi.intensity = p.ambient * 1.25;
-  ambient.intensity = 0.05 + p.ambient * 0.05;
+  hemi.intensity = p.ambient * 0.85;
+  ambient.intensity = 0.02 + p.ambient * 0.035;
   scene.fog.color.copy(p.fogColor);
   scene.fog.density = p.fogDensity * state.fog;
   renderer.toneMappingExposure = p.exposure * state.exposure;
@@ -366,8 +367,9 @@ function animate() {
   // 状态条
   const hh = String(Math.floor(curHour)).padStart(2, '0');
   const mm = String(Math.floor((curHour % 1) * 60)).padStart(2, '0');
-  ui.setStatus(hh + ':' + mm + ' &nbsp;·&nbsp; ' + fps + ' FPS &nbsp;·&nbsp; ' +
-    (rig.mode === 'fps' ? '第一人称' : rig.mode === 'orbit' ? '环绕' : '机位'));
+  const statusLine = hh + ':' + mm + ' &nbsp;·&nbsp; ' + fps + ' FPS &nbsp;·&nbsp; ' +
+    (rig.mode === 'fps' ? '第一人称' : rig.mode === 'orbit' ? '环绕' : '机位');
+  if (statusLine !== lastStatus) { lastStatus = statusLine; ui.setStatus(statusLine); }
 }
 
 /* ---------- 启动 ---------- */
