@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>森林小屋 · 静谧漫游</title>
+<meta name="description" content="电影级写实 3D 森林小屋场景：第一人称漫游、自由环绕镜头、机位运镜与截图。" />
+<link rel="stylesheet" href="./styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d1410'/%3E%3Cpath d='M16 5l9 9h-3v8h-4v-5h-4v5h-4v-8H7z' fill='%23e8c88a'/%3E%3C/svg%3E" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- 加载层 -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-mark">
+        <svg viewBox="0 0 120 80" aria-hidden="true">
+          <path class="lm-tree" d="M60 6 L30 40 H44 L24 66 H56 V74 H64 V66 H96 L76 40 H90 Z" />
+          <path class="lm-ground" d="M6 72 H114" />
+          <circle class="lm-sun" cx="96" cy="20" r="7" />
+        </svg>
+      </div>
+      <h1 class="loader-title">森 林 小 屋</h1>
+      <p class="loader-sub">FOREST CABIN · CINEMATIC ROAM</p>
+      <div class="loader-bar"><i id="loaderFill"></i></div>
+      <p class="loader-tip" id="loaderTip">正在生成森林…</p>
+    </div>
+  </div>
+
+  <!-- 顶部标识 -->
+  <header id="titleCard" class="hud-layer">
+    <div class="tc-inner">
+      <span class="tc-kicker">CINEMATIC SCENE</span>
+      <h1 class="tc-title">森林小屋</h1>
+      <span class="tc-sub">Golden Hour · Volumetric Light · 静谧漫游</span>
+    </div>
+  </header>
+
+  <!-- 模式与操作 -->
+  <nav id="modeBar" class="hud-layer">
+    <div class="mb-group" id="modeButtons">
+      <button class="mb-btn is-active" data-mode="fps"><b>第一人称</b><i>WASD 行走</i></button>
+      <button class="mb-btn" data-mode="orbit"><b>自由环绕</b><i>拖拽旋转</i></button>
+      <button class="mb-btn" data-mode="shot"><b>电影机位</b><i>运镜巡览</i></button>
+    </div>
+    <div class="mb-group mb-actions">
+      <button class="mb-icon" id="btnShot" title="截图 (P)"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span>截图</span></button>
+      <button class="mb-icon" id="btnPanel" title="场景设置 (Tab)"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg><span>设置</span></button>
+      <button class="mb-icon" id="btnHide" title="隐藏界面 (H)"><svg viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span>隐藏</span></button>
+    </div>
+  </nav>
+
+  <!-- 提示 -->
+  <aside id="hints" class="hud-layer">
+    <div class="hint-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>移动</span></div>
+    <div class="hint-row"><kbd>Shift</kbd><span>奔跑</span></div>
+    <div class="hint-row"><kbd>C</kbd><span>蹲下</span></div>
+    <div class="hint-row"><kbd>鼠标</kbd><span>转视角</span></div>
+    <div class="hint-row"><kbd>P</kbd><span>截图</span></div>
+    <div class="hint-row"><kbd>H</kbd><span>隐藏界面</span></div>
+    <div class="hint-row"><kbd>Esc</kbd><span>释放鼠标</span></div>
+  </aside>
+
+  <!-- 准星 -->
+  <div id="reticle" class="hud-layer"><span></span></div>
+
+  <!-- 设置面板 -->
+  <section id="panel" class="hud-layer">
+    <div class="panel-head">
+      <h2>场景设置</h2>
+      <button id="panelClose" aria-label="关闭">&times;</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </section>
+
+  <!-- 状态条 -->
+  <div id="status" class="hud-layer"><span id="statusText"></span></div>
+
+  <div id="toast" class="hud-layer"></div>
+
+  <!-- 截图闪光 -->
+  <div id="flash" class="hud-layer"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
