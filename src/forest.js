@@ -61,8 +61,12 @@ function crossedQuads(w, h, count = 3) {
   return merged;
 }
 
+// 初始机位：需要一块干净的视野
+export const START_VIEW = { x: -6.4, z: 16.4 };
+
 export function buildForest(scene, quality) {
   const rng = mulberry32(20240613);
+  const blocked = (x, z, r) => Math.hypot(x - START_VIEW.x, z - START_VIEW.z) < r;
   const bark = barkTextures(512);
   bark.map.repeat.set(2, 3);
   bark.normalMap.repeat.set(2, 3);
@@ -280,6 +284,7 @@ export function buildForest(scene, quality) {
       const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
       if (distToPath(x, z) < 2.6) continue;
       if (Math.hypot(x, z) < 7.5) continue;
+      if (blocked(x, z, 4.2)) continue;
       vpos.set(x, heightAt(x, z) + 0.28, z);
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * 6.28);
       const sc = 0.55 + rng() * 1.15;
@@ -316,6 +321,7 @@ export function buildForest(scene, quality) {
       const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
       if (distToPath(x, z) < 1.9) continue;
       if (Math.hypot(x, z) < 5.5) continue;
+      if (blocked(x, z, 3.4)) continue;
       vpos.set(x, heightAt(x, z) - 0.04, z);
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * 6.28);
       const sc = 0.65 + rng() * 0.85;
@@ -351,6 +357,7 @@ export function buildForest(scene, quality) {
       const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
       const dp = distToPath(x, z);
       if (dp < 1.1) continue;
+      if (blocked(x, z, 2.2)) continue;
       vpos.set(x, heightAt(x, z) - 0.05, z);
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * 6.28);
       const sc = 0.55 + rng() * 1.0;
@@ -379,6 +386,7 @@ export function buildForest(scene, quality) {
       const rad = 5 + Math.pow(rng(), 0.7) * 66;
       const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
       if (distToPath(x, z) < 1.6) continue;
+      if (blocked(x, z, 3.0)) continue;
       vpos.set(x, heightAt(x, z) + 0.05, z);
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * 6.28);
       const sc = 0.35 + rng() * 1.3;
@@ -454,6 +462,7 @@ export function buildForest(scene, quality) {
       const rad = 5 + Math.pow(rng(), 0.8) * 48;
       const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
       if (distToPath(x, z) < 1.4) continue;
+      if (blocked(x, z, 2.6)) continue;
       vpos.set(x, heightAt(x, z), z);
       q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rng() * 6.28);
       const sc = 0.6 + rng() * 1.1;

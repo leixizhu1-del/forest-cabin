@@ -421,11 +421,11 @@ export function buildProps(scene, cabin) {
   /* ---------- 花丛 ---------- */
   {
     const flowerTex = flowerAlphaTexture(128);
-    const flowerMat = new THREE.MeshStandardMaterial({ map: flowerTex, color: 0x9c9689, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.95 });
+    const flowerMat = new THREE.MeshStandardMaterial({ map: flowerTex, color: 0x8d887c, alphaTest: 0.55, side: THREE.DoubleSide, roughness: 0.98 });
     const patches = [[3.9, 2.6], [-4.6, 5.2], [5.6, 6.4], [-2.2, 10.2], [7.4, -1.2], [-6.8, 1.4]];
     for (const [fx, fz] of patches) {
-      const count = 12 + Math.floor(rng() * 14);
-      const geo = new THREE.PlaneGeometry(0.26, 0.26);
+      const count = 8 + Math.floor(rng() * 8);
+      const geo = new THREE.PlaneGeometry(0.2, 0.2);
       const im = new THREE.InstancedMesh(geo, flowerMat, count);
       const m4 = new THREE.Matrix4();
       for (let i = 0; i < count; i++) {
