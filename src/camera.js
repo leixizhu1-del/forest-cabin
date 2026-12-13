@@ -6,8 +6,8 @@ import { treeColliders } from './forest.js';
 
 export const SHOTS = [
   { name: '破晓', desc: '低机位仰望小屋', pos: [-9.6, 1.35, 13.6], target: [0.4, 2.5, 1.2], fov: 44, dolly: [1.6, 0.15, -2.4], dur: 16 },
-  { name: '归途', desc: '篝火前景 · 窗光', pos: [3.0, 1.45, 12.4], target: [-1.6, 1.9, 1.4], fov: 38, dolly: [-1.0, -0.08, -2.2], dur: 15 },
-  { name: '窗前', desc: '门廊与木牌', pos: [3.9, 1.55, 8.4], target: [0.2, 2.4, 3.4], fov: 33, dolly: [-1.1, 0.04, -1.7], dur: 13 },
+  { name: '归途', desc: '篝火前景 · 窗光', pos: [-4.4, 1.45, 11.6], target: [1.2, 1.9, 1.2], fov: 38, dolly: [1.1, -0.08, -2.0], dur: 15 },
+  { name: '窗前', desc: '门廊与木牌', pos: [-3.4, 1.5, 8.2], target: [-0.4, 2.4, 3.5], fov: 33, dolly: [1.2, 0.04, -1.6], dur: 13 },
   { name: '林间', desc: '穿过树林的光束', pos: [-7.4, 1.25, -6.6], target: [3.4, 2.8, 6.4], fov: 48, dolly: [0.9, 0.22, 1.6], dur: 18 },
   { name: '俯瞰', desc: '高机位全景', pos: [13.5, 9.8, 17.2], target: [0.2, 1.3, 1.0], fov: 42, dolly: [-2.0, -1.4, -3.0], dur: 20 }
 ];
@@ -57,8 +57,8 @@ export class CameraRig {
     this.orbit.target.set(0, 1.9, 0);
     this.orbit.autoRotateSpeed = 0.35;
 
-    this.camera.position.set(4.2, heightAt(4.2, 20) + this.eyeHeight, 20);
-    this.camera.lookAt(0, 2.2, 0);
+    this.camera.position.set(-6.4, heightAt(-6.4, 16.4) + this.eyeHeight, 16.4);
+    this.camera.lookAt(-0.2, 2.35, 0);
 
     this._bindInput();
   }

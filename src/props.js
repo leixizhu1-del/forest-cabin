@@ -421,7 +421,7 @@ export function buildProps(scene, cabin) {
   /* ---------- 花丛 ---------- */
   {
     const flowerTex = flowerAlphaTexture(128);
-    const flowerMat = new THREE.MeshStandardMaterial({ map: flowerTex, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.85 });
+    const flowerMat = new THREE.MeshStandardMaterial({ map: flowerTex, color: 0x9c9689, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.95 });
     const patches = [[3.9, 2.6], [-4.6, 5.2], [5.6, 6.4], [-2.2, 10.2], [7.4, -1.2], [-6.8, 1.4]];
     for (const [fx, fz] of patches) {
       const count = 12 + Math.floor(rng() * 14);

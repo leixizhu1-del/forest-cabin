@@ -9,8 +9,8 @@ const KEYS = [
   { h: 12.6, zenith: 0x2c66b4, horizon: 0xcfe0e6, ground: 0x3d4632, sun: 0xfff7e2, glow: 0.55, star: 0.0,  cloud: 0.36, light: 0xfff5e2, lightI: 2.75, amb: 0.50, fog: 0xc6d3d6, fogD: 0.0095, exp: 0.98 },
   { h: 16.8, zenith: 0x3a6a9c, horizon: 0xe4c38c, ground: 0x44442f, sun: 0xffe0a8, glow: 0.86, star: 0.0,  cloud: 0.44, light: 0xffd79a, lightI: 2.6, amb: 0.44, fog: 0xd0b98d, fogD: 0.0115, exp: 1.0 },
   { h: 18.4, zenith: 0x2c4670, horizon: 0xe89a58, ground: 0x3a3527, sun: 0xffab55, glow: 1.02, star: 0.04, cloud: 0.50, light: 0xffa459, lightI: 2.65, amb: 0.34, fog: 0xca9268, fogD: 0.0150, exp: 1.04 },
-  { h: 19.8, zenith: 0x1c2a48, horizon: 0xc8603f, ground: 0x2a2720, sun: 0xff7a3c, glow: 1.08, star: 0.18, cloud: 0.55, light: 0xe8763c, lightI: 1.15, amb: 0.26, fog: 0x8a5a4a, fogD: 0.0165, exp: 1.06 },
-  { h: 21.2, zenith: 0x0a1224, horizon: 0x3c3244, ground: 0x12140f, sun: 0xc2d2f0, glow: 0.55, star: 0.70, cloud: 0.38, light: 0x8fa4cc, lightI: 0.45, amb: 0.16, fog: 0x1a2436, fogD: 0.0135, exp: 0.98 },
+  { h: 19.8, zenith: 0x16223e, horizon: 0xb05a40, ground: 0x26241f, sun: 0xff7a3c, glow: 1.08, star: 0.18, cloud: 0.55, light: 0xe8763c, lightI: 1.15, amb: 0.26, fog: 0x74504a, fogD: 0.0165, exp: 1.06 },
+  { h: 21.2, zenith: 0x070c1c, horizon: 0x2b3350, ground: 0x101410, sun: 0xc2d2f0, glow: 0.55, star: 0.70, cloud: 0.38, light: 0x8fa4cc, lightI: 0.45, amb: 0.16, fog: 0x1a2436, fogD: 0.0135, exp: 0.98 },
   { h: 24.0, zenith: 0x050a16, horizon: 0x0b1626, ground: 0x060b12, sun: 0xcfe0ff, glow: 0.30, star: 1.0,  cloud: 0.30, light: 0x8fa8d8, lightI: 0.16, amb: 0.12, fog: 0x0b1622, fogD: 0.0125, exp: 0.95 }
 ];
 

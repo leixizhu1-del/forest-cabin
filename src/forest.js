@@ -444,11 +444,11 @@ export function buildForest(scene, quality) {
     mushroomParts.push(cap, stem);
   }
   const mushroomGeo = mergeGeometries(mushroomParts);
-  const mushroomMat = new THREE.MeshStandardMaterial({ color: 0xc98f6a, roughness: 0.72 });
-  const mushrooms = new THREE.InstancedMesh(mushroomGeo, mushroomMat, 180);
+  const mushroomMat = new THREE.MeshStandardMaterial({ color: 0x8a6249, roughness: 0.86 });
+  const mushrooms = new THREE.InstancedMesh(mushroomGeo, mushroomMat, 70);
   {
     let n = 0, guard = 0;
-    while (n < 180 && guard < 2600) {
+    while (n < 70 && guard < 1400) {
       guard++;
       const ang = rng() * Math.PI * 2;
       const rad = 5 + Math.pow(rng(), 0.8) * 48;

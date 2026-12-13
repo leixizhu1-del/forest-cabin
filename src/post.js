@@ -54,7 +54,7 @@ export const GradeShader = {
     uVignette: { value: 0.78 },
     uGrain: { value: 0.032 },
     uTime: { value: 0 },
-    uAberration: { value: 0.0022 },
+    uAberration: { value: 0.0011 },
     uLetterbox: { value: 0.0 },
     uSaturation: { value: 1.12 },
     uContrast: { value: 1.12 },

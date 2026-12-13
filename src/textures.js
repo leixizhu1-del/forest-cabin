@@ -491,7 +491,7 @@ export function flowerAlphaTexture(size = 128) {
     const x = size * (0.1 + rnd() * 0.8), y = size * (0.15 + rnd() * 0.75);
     const r = 4 + rnd() * 6;
     const hue = 30 + rnd() * 220;
-    ctx.fillStyle = 'hsl(' + hue + ',' + (55 + rnd() * 35) + '%,' + (58 + rnd() * 22) + '%)';
+    ctx.fillStyle = 'hsl(' + hue + ',' + (48 + rnd() * 30) + '%,' + (42 + rnd() * 18) + '%)';
     for (let p = 0; p < 5; p++) {
       const a = (p / 5) * Math.PI * 2;
       ctx.beginPath();

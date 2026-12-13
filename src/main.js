@@ -302,7 +302,7 @@ function animate() {
   sun.intensity = p.lightIntensity * (state.shadows ? 1 : 0.75);
   hemi.color.copy(p.zenith).lerp(p.horizon, 0.35);
   hemi.groundColor.copy(p.ground);
-  hemi.intensity = p.ambient * 0.85;
+  hemi.intensity = p.ambient * 1.02;
   ambient.intensity = 0.02 + p.ambient * 0.035;
   scene.fog.color.copy(p.fogColor);
   scene.fog.density = p.fogDensity * state.fog;
